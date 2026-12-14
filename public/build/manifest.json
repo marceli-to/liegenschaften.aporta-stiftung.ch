@@ -1,6 +1,6 @@
 {
-  "_LinkExternal-DEG18KVF.js": {
-    "file": "assets/LinkExternal-DEG18KVF.js",
+  "_LinkExternal-DYAfimBX.js": {
+    "file": "assets/LinkExternal-DYAfimBX.js",
     "name": "LinkExternal",
     "dynamicImports": [
       "resources/isometrie/eglistrasse/eglistrasse.svg?raw",
@@ -27,21 +27,21 @@
     "isDynamicEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-hSpJtavb.js",
+    "file": "assets/app-CVemxwzb.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "imports": [
-      "_LinkExternal-DEG18KVF.js"
+      "_LinkExternal-DYAfimBX.js"
     ]
   },
   "resources/js/collection.js": {
-    "file": "assets/collection-ng069lrT.js",
+    "file": "assets/collection-BFefMV_O.js",
     "name": "collection",
     "src": "resources/js/collection.js",
     "isEntry": true,
     "imports": [
-      "_LinkExternal-DEG18KVF.js"
+      "_LinkExternal-DYAfimBX.js"
     ]
   },
   "resources/js/validation.js": {
@@ -51,7 +51,7 @@
     "isEntry": true
   },
   "resources/sass/app.scss": {
-    "file": "assets/app-BhyWkZMt.css",
+    "file": "assets/app-BEnUNjc3.css",
     "name": "app",
     "names": [
       "app.css"

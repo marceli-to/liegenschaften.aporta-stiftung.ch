@@ -116,8 +116,82 @@
   font-style: normal;
 }
 
-// Offer form: the sign-ups to pick from; the whole row is the button
+// Offer form: the sign-ups to pick from, in an overlay; the whole row is
+// the button
 .application-picker {
+  .application-picker__open {
+    align-items: center;
+    color: $color-primary;
+    display: flex;
+    text-decoration: none;
+
+    span {
+      margin-left: $space-3x;
+    }
+  }
+
+  .application-picker__overlay {
+    align-items: center;
+  }
+
+  .application-picker__panel {
+    background-color: $color-white;
+    border-top: 2px solid $color-primary;
+    box-shadow: 0 8px 40px rgba(25, 65, 100, .18);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - #{$space-15x * 2});
+    max-width: 1040px;
+    padding: $space-6x $space-8x;
+    width: calc(100% - #{$space-8x});
+  }
+
+  .application-picker__head {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: $space-6x;
+
+    a {
+      color: $color-primary;
+    }
+  }
+
+  .application-picker__search {
+    align-items: center;
+    margin-bottom: $space-6x;
+
+    input {
+      width: 100%;
+    }
+
+    .btn-secondary {
+      height: 36px;
+    }
+  }
+
+  .application-picker__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .application-picker__empty {
+    color: $color-dark-grey;
+    padding: $space-6x 0;
+  }
+
+  .application-picker__foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: $space-6x;
+
+    .btn-primary {
+      padding: 0 $space-10x;
+      width: auto;
+    }
+  }
+
   .list .list-item-action {
     background-color: transparent;
 
