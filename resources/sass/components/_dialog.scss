@@ -33,19 +33,13 @@
   }
 }
 
-// A page under the header instead of a message (default slot): white, the
-// site's width, scrolls on its own
-.dialog.is-page {
-  background-color: $color-white;
+// A panel like the header's filter/search (nav.selector) instead of a
+// message (default slot)
+.dialog.is-selector {
   display: block;
-  height: calc(100% - #{$site-header-height});
-  overflow-y: auto;
-  padding-bottom: $space-15x;
-  top: $site-header-height;
 
   .dialog__inner {
-    @extend %inner-block;
-    max-width: $site-max-width;
+    max-width: none;
     transform: none;
   }
 }
