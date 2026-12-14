@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\CollectionItemController;
 use App\Http\Controllers\Api\UserCollectionController;
 use App\Http\Controllers\Api\TenantController;
 use App\Http\Controllers\Api\EstateController;
+use App\Http\Controllers\Api\ApplicationController;
 use App\Http\Controllers\Api\V1\ApplicationController as IntakeApplicationController;
 use App\Http\Controllers\Api\V1\LookupController;
 
@@ -79,6 +80,10 @@ Route::middleware('auth:sanctum')->group(function() {
 
   // Tenants
   Route::get('tenants/{searchTerm?}', [TenantController::class, 'get']);
+
+  // Sign-ups (Anmeldungen) from the estate's website, read-only
+  Route::get('applications/{searchTerm?}', [ApplicationController::class, 'get']);
+  Route::get('application/{application:uuid}', [ApplicationController::class, 'find']);
 
 
 });

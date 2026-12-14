@@ -19,6 +19,9 @@
               <router-link :to="{name: 'tenants'}">
                 Mieter
               </router-link>
+              <router-link :to="{name: 'applications'}">
+                Anmeldungen
+              </router-link>
               <a
                 href=""
                 class="is-estate"
@@ -40,7 +43,7 @@
               </router-link>
             </template>
           </li>
-          <li class="span-4 flex justify-center" v-else-if="view == 'tenants'">
+          <li class="span-4 flex justify-center" v-else-if="view == 'tenants' || view == 'applications'">
             <a href="" @click.prevent="toggleSearch()">
               <icon-magnifier />
             </a>
@@ -49,7 +52,7 @@
             <router-link 
               :to="{name: 'apartments'}"
               class="icon-filter"
-              v-if="$route.name == 'collection-create' || $route.name == 'collections' || $route.name == 'collection-edit' || $route.name == 'users'">
+              v-if="$route.name == 'collection-create' || $route.name == 'collections' || $route.name == 'collection-edit' || $route.name == 'users' || $route.name == 'application-show'">
               <icon-filter :active="store.filter.set" />
             </router-link>
             <a 

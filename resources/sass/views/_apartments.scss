@@ -97,6 +97,22 @@
   }
 }
 
+// Sign-up detail: the people side by side from sm, stacked below
+.apartment.application {
+  .application-people {
+    display: grid;
+    grid-row-gap: $space-12x;
+    @include bp-sm() {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-column-gap: $space-12x;
+    }
+  }
+
+  .apartment-row > div.is-value {
+    overflow-wrap: anywhere;
+  }
+}
+
 .apartment-action {
   left: 24px;
   position: absolute;
