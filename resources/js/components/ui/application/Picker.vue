@@ -8,9 +8,8 @@
   </div>
   <dialog-wrapper ref="dialog" class="is-panel" @show="onShow()">
     <div class="application-picker__panel">
-      <div class="application-picker__head">
-        <h2>{{ isSearch ? 'Gefundene Anmeldungen' : 'Passende Anmeldungen' }}</h2>
-        <a href="" @click.prevent="close()" title="Schliessen"><icon-cross /></a>
+      <div class="message">
+        <strong>{{ isSearch ? 'Gefundene Anmeldungen' : 'Passende Anmeldungen' }}</strong>
       </div>
       <div class="application-picker__search grid-cols-12">
         <div class="span-9">
@@ -59,8 +58,8 @@
           {{ isSearch ? 'Keine Anmeldung gefunden.' : 'Keine Anmeldung passt zu den gewählten Objekten. Suchen Sie nach einer anderen.' }}
         </p>
       </div>
-      <div class="application-picker__foot">
-        <a href="" class="btn-primary" @click.prevent="close()">Fertig</a>
+      <div class="actions">
+        <a href="javascript:;" class="btn-primary mb-3x" @click="close()">Fertig</a>
       </div>
     </div>
   </dialog-wrapper>
@@ -70,7 +69,6 @@
 import { ref, nextTick, onMounted } from 'vue';
 import http from '@/lib/http';
 import IconPlus from "@/components/ui/icons/Plus.vue";
-import IconCross from "@/components/ui/icons/Cross.vue";
 import IconCheckmark from "@/components/ui/icons/Checkmark.vue";
 import List from "@/components/ui/layout/List.vue";
 import ListHeader from "@/components/ui/layout/ListHeader.vue";
