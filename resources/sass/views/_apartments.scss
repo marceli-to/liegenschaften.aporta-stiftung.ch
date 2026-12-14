@@ -116,62 +116,78 @@
   font-style: normal;
 }
 
-// Offer form: the sign-ups to pick from, in an overlay like the filter
-// panel; the whole row is the button
+// Offer form: the sign-ups to pick from, in a panel like the filter's
+// under the header, at content width; the whole row is the button
 .application-picker {
-  .application-picker__open {
-    align-items: center;
-    color: $color-primary;
-    display: flex;
-    text-decoration: none;
 
-    span {
-      margin-left: $space-3x;
+  // The button: a page-menu action like Zurücksetzen / Senden
+  .application-picker__open {
+    margin-top: $space-10x;
+  }
+
+  // The panel and its buttons at content width, not site width
+  .application-picker__selector {
+    > div,
+    .btn-primary,
+    .btn-secondary {
+      @include bp-sm() {
+        max-width: $content-max-width;
+      }
     }
   }
 
-  // Rows in the blue panel, picked with the filter's radio
+  .application-picker__search {
+    align-items: center;
+    border-bottom: 1px solid $color-white;
+    display: flex;
+
+    input.search {
+      border-bottom: none;
+      flex: 1;
+    }
+
+    a {
+      padding: 0;
+    }
+  }
+
   .application-picker__list {
     margin-top: $space-10x;
   }
 
+  // Labels as in the lists: body size, bold, uppercase
   .application-picker__header h2 {
+    @include font-size($fs-sm);
     margin-bottom: $space-2x;
   }
 
   .application-picker__rows {
-    max-height: calc(100vh - #{$site-header-height} - 420px);
+    max-height: calc(100vh - #{$site-header-height} - 360px);
     overflow-y: auto;
   }
 
+  // Like the filter's options: radio and text, no band; body size as
+  // in the lists
   .application-picker__row {
-    border-top: 1px solid rgba($color-white, .25);
     cursor: pointer;
-    @include font-size($fs-md);
-    padding: $space-2x 0;
+    padding: $space-1x 0;
 
-    &:hover,
-    &.is-picked {
-      background-color: rgba($color-white, .08);
+    > div {
+      overflow-wrap: break-word;
     }
   }
 
   .application-picker__name {
-    align-items: flex-start;
+    align-items: center;
     display: flex;
 
     > div {
-      margin-top: 2px;
+      display: flex;
+      flex-shrink: 0;
     }
 
     span {
       margin-left: $space-3x;
-    }
-
-    em {
-      display: block;
-      font-style: normal;
-      opacity: .7;
     }
   }
 

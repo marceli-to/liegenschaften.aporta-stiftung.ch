@@ -34,8 +34,9 @@
 }
 
 // A panel like the header's filter/search (nav.selector) instead of a
-// message (default slot)
+// message (default slot): header and page stay as they are
 .dialog.is-selector {
+  background-color: transparent;
   display: block;
 
   .dialog__inner {

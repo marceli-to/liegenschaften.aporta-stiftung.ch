@@ -1,32 +1,36 @@
 <template>
 <div class="application-picker" v-if="total > 0">
-  <div class="flex justify-center mt-8x">
-    <a href="" class="application-picker__open" @click.prevent="open()">
-      <icon-plus class="icon" />
-      <span>Aus Anmeldungen wählen ({{ matches.length == 1 ? '1 passende' : `${matches.length} passende` }})</span>
-    </a>
-  </div>
+  <nav class="page-menu page-menu__collection application-picker__open">
+    <ul>
+      <li class="start-3">
+        <a href="" @click.prevent="open()">
+          <icon-plus />
+          <span>Aus Anmeldungen wählen ({{ matches.length }})</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
   <dialog-wrapper ref="dialog" class="is-selector" @show="onShow()">
     <nav class="selector application-picker__selector">
       <div>
-        <div class="grid-cols-12">
-          <div class="span-6">
-            <h2>Andere Anmeldung suchen</h2>
-            <input
-              type="text"
-              class="search"
-              ref="searchInput"
-              v-model="searchTerm"
-              aria-label="Andere Anmeldung suchen"
-              placeholder="Suche nach Vorname, Name, E-Mail, Telefon"
-              @keydown.enter.prevent="search()">
-          </div>
+        <div class="application-picker__search">
+          <input
+            type="text"
+            class="search"
+            ref="searchInput"
+            v-model="searchTerm"
+            aria-label="Andere Anmeldung suchen"
+            placeholder="Suche nach Vorname, Name, E-Mail, Telefon"
+            @keydown.enter.prevent="search()">
+          <a href="" aria-label="Suchen" @click.prevent="search()">
+            <icon-magnifier />
+          </a>
         </div>
         <div class="application-picker__list">
           <div class="grid-cols-12 application-picker__header">
-            <h2 class="span-4">{{ isSearch ? 'Gefundene Anmeldungen' : 'Passende Anmeldungen' }}</h2>
+            <h2 class="span-3">{{ isSearch ? 'Gefundene Anmeldungen' : 'Passende Anmeldungen' }}</h2>
             <h2 class="span-1">Pers.</h2>
-            <h2 class="span-1">Zimmer</h2>
+            <h2 class="span-2">Zimmer</h2>
             <h2 class="span-2">Max. Miete</h2>
             <h2 class="span-2">Bezug ab</h2>
             <h2 class="span-2">{{ isSearch ? 'Eingang' : 'Passt zu' }}</h2>
@@ -37,15 +41,12 @@
               :key="d.uuid"
               :class="['grid-cols-12 application-picker__row', isPicked(d) ? 'is-picked' : '']"
               @click="pick(d)">
-              <div class="span-4 application-picker__name">
+              <div class="span-3 application-picker__name">
                 <icon-radio :active="isPicked(d)" />
-                <span>
-                  {{ d.name }}<template v-if="d.co_name"> / {{ d.co_name }}</template>
-                  <em v-if="d.offers_count">{{ d.offers_count == 1 ? '1 Angebot' : `${d.offers_count} Angebote` }}</em>
-                </span>
+                <span>{{ d.name }}<template v-if="d.co_name"> / {{ d.co_name }}</template></span>
               </div>
               <div class="span-1">{{ d.total_persons }}</div>
-              <div class="span-1">{{ d.rooms || '–' }}</div>
+              <div class="span-2">{{ d.rooms || '–' }}</div>
               <div class="span-2">{{ d.max_gross_rent_label }}</div>
               <div class="span-2">{{ d.earliest_move_in_label }}</div>
               <div class="span-2">{{ isSearch ? d.submitted_on : d.fitting.join(', ') }}</div>
@@ -67,11 +68,12 @@ import { ref, nextTick, onMounted } from 'vue';
 import http from '@/lib/http';
 import IconPlus from "@/components/ui/icons/Plus.vue";
 import IconRadio from "@/components/ui/icons/Radio.vue";
+import IconMagnifier from "@/components/ui/icons/Magnifier.vue";
 import DialogWrapper from "@/components/ui/misc/Dialog.vue";
 
 /**
- * Pick recipients of an offer from the estate's sign-ups, in an overlay
- * styled like the filter panel:
+ * Pick recipients of an offer from the estate's sign-ups, in a panel like
+ * the filter's under the header (content width):
  * the ones that fit the offer's apartments, or any found by a search.
  * Emits the picked one; the dialog stays open for more.
  */
