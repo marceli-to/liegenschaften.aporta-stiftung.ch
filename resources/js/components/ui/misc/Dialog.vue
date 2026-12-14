@@ -1,5 +1,5 @@
 <template>
-  <div class="dialog" v-if="isOpen" @click="hide()">
+  <div class="dialog" v-if="isOpen" @click="closeOnBackdrop && hide()">
     <div class="dialog__inner">
       <template v-if="$slots.default">
         <!-- Free content (e.g. a panel): clicks inside do not close -->
@@ -28,6 +28,11 @@
 </template>
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
+
+const props = defineProps({
+  // false for a page-like dialog (is-page) that fills the screen
+  closeOnBackdrop: { type: Boolean, default: true },
+});
 
 const emit = defineEmits(['show']);
 

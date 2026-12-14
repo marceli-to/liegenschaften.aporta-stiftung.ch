@@ -144,18 +144,21 @@
     }
   }
 
-  // List: white and scrolling, so the dialog fits on the screen
-  .application-picker__body {
-    background-color: $color-white;
-    margin-bottom: $space-3x;
-    max-height: calc(100vh - 100px - 380px);
-    overflow-y: auto;
-    padding: 0 $space-8x $space-6x;
+  .application-picker__title {
+    margin-bottom: $space-12x;
+
+    em {
+      @include font-regular();
+    }
   }
 
-  .application-picker__empty {
-    color: $color-dark-grey;
-    padding: $space-6x 0;
+  .application-picker__search-action {
+    align-items: center;
+    display: flex;
+
+    a {
+      color: $color-primary;
+    }
   }
 
   .list .list-item-action {

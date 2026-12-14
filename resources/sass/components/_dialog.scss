@@ -33,12 +33,19 @@
   }
 }
 
-// A wider dialog for free content (default slot), e.g. a list to pick from
-.dialog.is-panel .dialog__inner {
-  max-width: 1040px;
-  width: calc(100% - #{$space-8x});
+// A page under the header instead of a message (default slot): white, the
+// site's width, scrolls on its own
+.dialog.is-page {
+  background-color: $color-white;
+  display: block;
+  height: calc(100% - #{$site-header-height});
+  overflow-y: auto;
+  padding-bottom: $space-15x;
+  top: $site-header-height;
 
-  .message {
-    margin-bottom: 0;
+  .dialog__inner {
+    @extend %inner-block;
+    max-width: $site-max-width;
+    transform: none;
   }
 }
