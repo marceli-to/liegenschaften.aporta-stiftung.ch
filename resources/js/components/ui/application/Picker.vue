@@ -6,8 +6,8 @@
       <span>Aus Anmeldungen wählen ({{ matches.length == 1 ? '1 passende' : `${matches.length} passende` }})</span>
     </a>
   </div>
-  <div class="dialog application-picker__overlay" v-if="isOpen" @click="close()">
-    <div class="application-picker__panel" @click.stop>
+  <dialog-wrapper ref="dialog" class="is-panel" @show="onShow()">
+    <div class="application-picker__panel">
       <div class="application-picker__head">
         <h2>{{ isSearch ? 'Gefundene Anmeldungen' : 'Passende Anmeldungen' }}</h2>
         <a href="" @click.prevent="close()" title="Schliessen"><icon-cross /></a>
@@ -63,11 +63,11 @@
         <a href="" class="btn-primary" @click.prevent="close()">Fertig</a>
       </div>
     </div>
-  </div>
+  </dialog-wrapper>
 </div>
 </template>
 <script setup>
-import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { ref, nextTick, onMounted } from 'vue';
 import http from '@/lib/http';
 import IconPlus from "@/components/ui/icons/Plus.vue";
 import IconCross from "@/components/ui/icons/Cross.vue";
@@ -75,6 +75,7 @@ import IconCheckmark from "@/components/ui/icons/Checkmark.vue";
 import List from "@/components/ui/layout/List.vue";
 import ListHeader from "@/components/ui/layout/ListHeader.vue";
 import ListItem from "@/components/ui/layout/ListItem.vue";
+import DialogWrapper from "@/components/ui/misc/Dialog.vue";
 
 /**
  * Pick recipients of an offer from the estate's sign-ups, in an overlay:
@@ -96,7 +97,7 @@ const total = ref(0);
 const searchTerm = ref('');
 const searchInput = ref(null);
 const isSearch = ref(false);
-const isOpen = ref(false);
+const dialog = ref(null);
 
 onMounted(() => {
   http.post('/api/applications/matching', { items: props.items }).then(response => {
@@ -104,27 +105,21 @@ onMounted(() => {
     data.value = matches.value;
     total.value = response.data.meta.total;
   });
-  document.addEventListener('keydown', onEscape);
 });
 
-onBeforeUnmount(() => document.removeEventListener('keydown', onEscape));
-
-function onEscape(e) {
-  if (isOpen.value && e.key === 'Escape') {
-    close();
-  }
-}
-
 function open() {
-  isOpen.value = true;
-  // No matches: straight to the search
-  if (!matches.value.length) {
-    nextTick(() => searchInput.value?.focus());
-  }
+  dialog.value.show();
 }
 
 function close() {
-  isOpen.value = false;
+  dialog.value.hide();
+}
+
+// No matches: straight to the search
+function onShow() {
+  if (!matches.value.length) {
+    nextTick(() => searchInput.value?.focus());
+  }
 }
 
 function search() {

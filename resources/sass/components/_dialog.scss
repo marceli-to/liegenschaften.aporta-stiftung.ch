@@ -32,3 +32,21 @@
     }
   }
 }
+
+// A wide panel instead of a message (default slot), centred
+.dialog.is-panel {
+  align-items: center;
+
+  .dialog__inner {
+    display: flex;
+    justify-content: center;
+    max-width: none;
+    transform: none;
+
+    > div {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+}
