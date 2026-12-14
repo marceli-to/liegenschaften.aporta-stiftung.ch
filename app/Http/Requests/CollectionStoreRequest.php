@@ -27,6 +27,7 @@ class CollectionStoreRequest extends FormRequest
       'candidates.*.firstname' => 'required',
       'candidates.*.name' => 'required',
       'candidates.*.email' => 'required|email',
+      'candidates.*.application' => ['nullable', 'string', Rule::exists('applications', 'uuid')->where('estate_id', $this->estateId())->whereNull('deleted_at')],
       'items' => 'required|array|min:1',
       'items.*' => Rule::exists('apartments', 'uuid')->where('estate_id', $this->estateId()),
     ];
@@ -52,6 +53,7 @@ class CollectionStoreRequest extends FormRequest
   public function messages()
   {
     return [
+      'candidates.*.application.exists' => 'Die Anmeldung gehört nicht zur gewählten Liegenschaft. Bitte die Seite neu laden.',
       'items.*.exists' => 'Die Objekte gehören nicht zur gewählten Liegenschaft. Bitte die Seite neu laden.',
     ];
   }

@@ -71,7 +71,10 @@
           </list-item>
           <list-item :class="[index == 0 ? 'is-first' : '', 'span-2 list-item line-after']">
             <router-link :to="show(d)">
-              <span>{{ d.name }}<template v-if="d.co_name"> / {{ d.co_name }}</template></span>
+              <span>
+                {{ d.name }}<template v-if="d.co_name"> / {{ d.co_name }}</template>
+                <em class="application-offered" v-if="d.offers_count">{{ d.offers_count == 1 ? '1 Angebot' : `${d.offers_count} Angebote` }}</em>
+              </span>
             </router-link>
           </list-item>
           <list-item :class="[index == 0 ? 'is-first' : '', 'span-2 list-item line-after']">

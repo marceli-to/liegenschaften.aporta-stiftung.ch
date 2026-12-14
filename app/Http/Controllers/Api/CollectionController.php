@@ -6,6 +6,7 @@ use App\Models\Collection;
 use App\Models\CollectionItem;
 use App\Http\Requests\CollectionStoreRequest;
 use App\Models\Apartment;
+use App\Models\Application;
 use App\Models\MailQueue;
 use App\Support\CurrentEstate;
 use Illuminate\Http\Request;
@@ -31,7 +32,7 @@ class CollectionController extends Controller
    */
   public function find(Collection $collection)
   {
-    $collection = Collection::with('estate', 'items.apartment.room', 'items.apartment.floor', 'items.apartment.building')->find($collection->id);
+    $collection = Collection::with('estate', 'application:id,uuid', 'items.apartment.room', 'items.apartment.floor', 'items.apartment.building')->find($collection->id);
     return response()->json($collection);
   }
 
@@ -82,6 +83,7 @@ class CollectionController extends Controller
       'remarks' => $remarks,
       'valid_until' => \Carbon\Carbon::now()->addDays(5),
       'estate_id' => $estateId,
+      'application_id' => empty($candidate['application']) ? null : Application::where('uuid', $candidate['application'])->value('id'),
     ]);
     $collection->save();
 

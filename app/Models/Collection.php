@@ -23,12 +23,21 @@ class Collection extends Base
     'email',
     'remarks',
     'valid_until',
-    'estate_id'
+    'estate_id',
+    'application_id',
   ];
 
   public function estate()
   {
 		return $this->belongsTo(Estate::class, 'estate_id', 'id');
+  }
+
+  /**
+   * The sign-up the offer was sent to, if picked from the sign-ups
+   */
+  public function application()
+  {
+    return $this->belongsTo(Application::class);
   }
 
   public function items()

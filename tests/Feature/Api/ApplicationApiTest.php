@@ -155,4 +155,77 @@ class ApplicationApiTest extends ApiTestCase
         $this->getJson('/api/applications')->assertUnauthorized();
         $this->getJson("/api/application/{$application->uuid}")->assertUnauthorized();
     }
+
+    public function testMatchingFitsRoomFloorRentExteriorAndMoveIn()
+    {
+        $twoRooms = $this->room($this->eglistrasse, ['description' => '2.5-Zimmerwohnung', 'abbreviation' => '2.5']);
+        $ground = $this->floor($this->eglistrasse, ['description' => 'Erdgeschoss', 'abbreviation' => 'EG']);
+        // 3.5 on the 1st floor, CHF 1700, balcony, free from 1.10.2027
+        $flat = $this->flat(['number' => '1.01', 'available_at' => '2027-10-01']);
+        $other = $this->apartment($this->house, $ground, $twoRooms, ['number' => '0.01', 'rent_gross' => '1200', 'size_balcony' => 0, 'size_patio' => 10]);
+
+        $wish = function (string $name, array $attributes = [], ?array $rooms = null, ?array $floors = null) {
+            $application = $this->application($this->eglistrasse, ['first_name' => $name, 'last_name' => 'Test'], $attributes + ['max_gross_rent' => 2000, 'exteriors' => [], 'earliest_move_in' => '2027-07-01']);
+            $application->rooms()->attach($rooms ?? [$this->threeRooms->id]);
+            $application->floors()->attach($floors ?? [$this->firstFloor->id]);
+            return $application;
+        };
+        $wish('Passt');
+        $wish('Balkon', ['exteriors' => ['balcony', 'loggia']]);
+        $wish('Beide', [], [$this->threeRooms->id, $twoRooms->id], [$this->firstFloor->id, $ground->id]);
+        $wish('Zimmer', [], [$twoRooms->id]);
+        $wish('Geschoss', [], null, [$ground->id]);
+        $wish('Teuer', ['max_gross_rent' => 1600]);
+        $wish('Sitzplatz', ['exteriors' => ['patio']]);
+        $wish('Spaeter', ['earliest_move_in' => '2027-12-01']);
+        $wish('Andere', [], null, null)->update(['estate_id' => $this->otherEstate()->id]);
+
+        $response = $this->postJson('/api/applications/matching', ['items' => [$flat->uuid]]);
+        $this->assertEqualsCanonicalizing(['Passt Test', 'Balkon Test', 'Beide Test'], $this->names($response));
+        $response->assertJsonPath('data.0.fitting', ['1.01']);
+
+        // Both apartments: the second fits «Beide» (and nobody else's wish)
+        $response = $this->postJson('/api/applications/matching', ['items' => [$flat->uuid, $other->uuid]]);
+        $beide = collect($response->json('data'))->firstWhere('name', 'Beide Test');
+        $this->assertSame(['0.01', '1.01'], $beide['fitting']);
+
+        $this->assertSame([], $this->names($this->postJson('/api/applications/matching', ['items' => []])));
+    }
+
+    public function testAnOfferRemembersThePickedSignUp()
+    {
+        $application = $this->application($this->eglistrasse);
+        $flat = $this->flat();
+        $payload = fn (array $candidate) => [
+            'candidates' => [$candidate + ['salutation' => 'Frau', 'firstname' => 'Anna', 'name' => 'Muster', 'email' => 'anna@example.invalid']],
+            'items' => [$flat->uuid],
+        ];
+
+        $this->postJson('/api/collection', $payload(['application' => $application->uuid]))->assertOk();
+        $collection = \App\Models\Collection::latest('id')->first();
+        $this->assertSame($application->id, $collection->application_id);
+
+        // The edit form gets it back and keeps it
+        $this->getJson("/api/collection/{$collection->uuid}")->assertJsonPath('application.uuid', $application->uuid);
+        $this->putJson("/api/collection/{$collection->uuid}", $payload(['application' => $application->uuid]))->assertOk();
+        $this->assertSame($application->id, \App\Models\Collection::latest('id')->first()->application_id);
+
+        // Hand-typed: none
+        $this->postJson('/api/collection', $payload([]))->assertOk();
+        $this->assertNull(\App\Models\Collection::latest('id')->first()->application_id);
+
+        $this->getJson('/api/applications')->assertJsonPath('data.0.offers_count', 1);
+        $this->getJson("/api/application/{$application->uuid}")
+            ->assertJsonPath('data.offers.0.apartment', '1.01 / 1. OG links');
+    }
+
+    public function testAnOfferOnlyLinksASignUpOfItsEstate()
+    {
+        $other = $this->application($this->otherEstate());
+
+        $this->postJson('/api/collection', [
+            'candidates' => [['salutation' => 'Frau', 'firstname' => 'Anna', 'name' => 'Muster', 'email' => 'anna@example.invalid', 'application' => $other->uuid]],
+            'items' => [$this->flat()->uuid],
+        ])->assertStatus(422)->assertJsonValidationErrors('candidates.0.application');
+    }
 }

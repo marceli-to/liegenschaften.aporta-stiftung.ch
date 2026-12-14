@@ -50,6 +50,41 @@ class Application extends Model
     return $this->hasMany(ApplicationChild::class)->orderBy('position');
   }
 
+  /**
+   * The offers sent to this sign-up
+   */
+  public function collections()
+  {
+    return $this->hasMany(Collection::class);
+  }
+
+  /**
+   * Whether an apartment fits the wishes: room, floor and (if any were
+   * chosen) an exterior, gross rent within the max., free by the move-in
+   * date. Needs rooms and floors loaded. Raw values: the apartment shows
+   * empty sizes as «–».
+   */
+  public function fits(Apartment $apartment): bool
+  {
+    if (!$this->rooms->contains('id', $apartment->room_id) || !$this->floors->contains('id', $apartment->floor_id))
+    {
+      return false;
+    }
+    if ((float) $apartment->getRawOriginal('rent_gross') > 0 && (float) $apartment->getRawOriginal('rent_gross') > (float) $this->max_gross_rent)
+    {
+      return false;
+    }
+    if ($this->exteriors && !collect($this->exteriors)->contains(fn ($key) => (float) $apartment->getRawOriginal('size_' . $key) > 0))
+    {
+      return false;
+    }
+    if ($apartment->available_at && $this->earliest_move_in->gt($apartment->available_at))
+    {
+      return false;
+    }
+    return true;
+  }
+
   public function rooms()
   {
     return $this->belongsToMany(Room::class);

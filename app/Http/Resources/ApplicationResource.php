@@ -47,6 +47,13 @@ class ApplicationResource extends JsonResource
         'Parkplatz gewünscht' => $this->has_car ? F::yesNo($this->needs_parking) : null,
       ]),
       'remarks' => $this->remarks,
+      'offers' => $this->collections->sortByDesc('id')->flatMap(fn ($collection) => $collection->items->map(fn ($item) => [
+        'uuid' => $item->uuid,
+        'apartment_uuid' => $item->apartment?->uuid,
+        'apartment' => $item->apartment ? "{$item->apartment->number} / {$item->apartment->description}" : '–',
+        'sent_at' => $item->sent_at?->format('d.m.Y'),
+        'reply' => $item->replied_at ? ($item->accepted == 1 ? 'interessiert' : 'kein Interesse') : null,
+      ]))->values(),
       'applicants' => $this->applicants->map(fn (Applicant $applicant) => $this->applicant($applicant))->values(),
     ];
   }

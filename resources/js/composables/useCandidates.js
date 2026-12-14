@@ -7,7 +7,20 @@ function emptyCandidate() {
     name: null,
     firstname: null,
     email: null,
+    application: null,
   };
+}
+
+// The offer mail greets «Guten Tag {salutation} {name}»: without Frau/Herr,
+// «Guten Tag Anna Muster»
+const salutations = { frau: 'Frau', herr: 'Herr' };
+
+function isComplete(candidate) {
+  return validateRequired(candidate.name) && validateRequired(candidate.firstname) && validateEmail(candidate.email);
+}
+
+function isEmpty(candidate) {
+  return !candidate.salutation && !candidate.firstname && !candidate.name && !candidate.email;
 }
 
 /**
@@ -32,7 +45,7 @@ export function useCandidates({ valid = false } = {}) {
   }
 
   function validate(event, candidate) {
-    if (validateRequired(candidate.name) && validateRequired(candidate.firstname) && validateEmail(candidate.email)) {
+    if (isComplete(candidate)) {
       event.target.classList.remove('is-invalid');
       isValid.value = true;
       return true;
@@ -49,6 +62,27 @@ export function useCandidates({ valid = false } = {}) {
     isValid.value = false;
   }
 
+  // A sign-up (main person) as recipient: into the first empty row, else a new one
+  function pickCandidate(application) {
+    const candidate = {
+      salutation: salutations[application.salutation] ?? application.first_name,
+      firstname: application.first_name,
+      name: application.last_name,
+      email: application.email,
+      application: application.uuid,
+    };
+    const index = candidates.value.findIndex(isEmpty);
+    if (index === -1) {
+      candidates.value.push(candidate);
+    } else {
+      candidates.value[index] = { ...candidates.value[index], ...candidate };
+    }
+    isValid.value = candidates.value.every(isComplete);
+  }
+
+  // Uuids of the sign-ups among the recipients
+  const pickedApplications = computed(() => candidates.value.map(candidate => candidate.application).filter(Boolean));
+
   // «a», «a und b», «a, b und c» (the confirm dialog)
   const candidateList = computed(() => {
     const emails = candidates.value.map(candidate => candidate.email);
@@ -58,5 +92,5 @@ export function useCandidates({ valid = false } = {}) {
     return `${emails.slice(0, -1).join(', ')} und ${emails[emails.length - 1]}`;
   });
 
-  return { candidates, isValid, addCandidate, removeCandidate, resetCandidates, validate, candidateList };
+  return { candidates, isValid, addCandidate, removeCandidate, resetCandidates, validate, candidateList, pickCandidate, pickedApplications };
 }

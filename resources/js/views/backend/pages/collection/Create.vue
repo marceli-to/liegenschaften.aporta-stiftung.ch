@@ -137,6 +137,10 @@
           </a>
         </div>
       </nav>
+      <application-picker
+        :items="store.collection.items"
+        :picked="pickedApplications"
+        @pick="pickCandidate" />
       <list class="mt-8x">
         <list-header class="is-narrow">
           <list-item :class="'span-2 start-3 list-item-header line-after'">Anrede</list-item>
@@ -214,6 +218,7 @@ import { useSort } from '@/composables/useSort';
 import { useCollection } from '@/composables/useCollection';
 import { useCandidates } from '@/composables/useCandidates';
 import DialogWrapper from "@/components/ui/misc/Dialog.vue";
+import ApplicationPicker from "@/components/ui/application/Picker.vue";
 import IconSort from "@/components/ui/icons/Sort.vue";
 import IconState from "@/components/ui/icons/State.vue";
 import IconPlus from "@/components/ui/icons/Plus.vue";
@@ -249,7 +254,7 @@ const messages = {
 
 const { sort, sortedData } = useSort(data);
 const { resetCollection, removeFromCollection, isInCollection } = useCollection();
-const { candidates, isValid, addCandidate, removeCandidate, resetCandidates, validate, candidateList } = useCandidates();
+const { candidates, isValid, addCandidate, removeCandidate, resetCandidates, validate, candidateList, pickCandidate, pickedApplications } = useCandidates();
 
 onMounted(() => {
   store.ui.hasCollection = true;

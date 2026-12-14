@@ -109,6 +109,28 @@
   }
 }
 
+// Sign-up that already got an offer (sign-up list, offer form)
+.application-offered {
+  color: $color-dark-grey;
+  display: block;
+  font-style: normal;
+}
+
+// Offer form: the sign-ups to pick from; the whole row is the button
+.application-picker {
+  .list .list-item-action {
+    background-color: transparent;
+
+    &:after {
+      display: none;
+    }
+  }
+}
+
+.apartment.application .apartment-row a {
+  color: $color-primary;
+}
+
 .apartment-action {
   left: 24px;
   position: absolute;

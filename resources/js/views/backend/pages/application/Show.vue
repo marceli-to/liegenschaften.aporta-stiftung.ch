@@ -34,6 +34,22 @@
           <rows :rows="application.wish" />
           <h2 class="mt-12x">Haushalt</h2>
           <rows :rows="application.household" />
+          <template v-if="application.offers.length">
+            <h2 class="mt-12x">Angeboten</h2>
+            <apartment-row-header>
+              <div class="span-2">Objekt</div>
+              <div class="span-1">Datum</div>
+              <div class="span-1">Antwort</div>
+            </apartment-row-header>
+            <apartment-row v-for="offer in application.offers" :key="offer.uuid">
+              <div class="span-2">
+                <router-link :to="{name: 'apartment-show', params: { uuid: offer.apartment_uuid, single: 1 }}" v-if="offer.apartment_uuid">{{ offer.apartment }}</router-link>
+                <template v-else>{{ offer.apartment }}</template>
+              </div>
+              <div class="span-1">{{ offer.sent_at ?? 'in Versand' }}</div>
+              <div class="span-1">{{ offer.reply ?? '–' }}</div>
+            </apartment-row>
+          </template>
           <template v-if="application.remarks">
             <h2 class="mt-12x">Bemerkungen</h2>
             <apartment-row>
@@ -57,6 +73,7 @@ import SiteMain from '@/views/backend/layout/Main.vue';
 import ApartmentWrapper from "@/components/ui/apartment/Wrapper.vue";
 import ApartmentGrid from "@/components/ui/apartment/Grid.vue";
 import ApartmentRow from "@/components/ui/apartment/Row.vue";
+import ApartmentRowHeader from "@/components/ui/apartment/RowHeader.vue";
 
 // Labelled rows as the API sends them: [{ label, value }]
 const Rows = (props) => props.rows.map((row, index) => h(ApartmentRow, { key: row.label }, () => [

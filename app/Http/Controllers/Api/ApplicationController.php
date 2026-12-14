@@ -3,8 +3,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ApplicationListResource;
 use App\Http\Resources\ApplicationResource;
+use App\Models\Apartment;
 use App\Models\Application;
 use App\Support\CurrentEstate;
+use Illuminate\Http\Request;
 
 /**
  * The sign-ups (Anmeldungen) of the current estate, read-only
@@ -22,6 +24,7 @@ class ApplicationController extends Controller
   public function get(CurrentEstate $estate, $searchTerm = null)
   {
     $query = Application::with('mainApplicant', 'coApplicant', 'rooms')
+      ->withCount('collections')
       ->where('estate_id', $estate->id())
       ->orderByDesc('submitted_at')
       ->orderByDesc('id');
@@ -48,6 +51,34 @@ class ApplicationController extends Controller
   }
 
   /**
+   * The current estate's sign-ups that fit at least one of the given
+   * apartments (the ones picked for an offer), newest first; each with the
+   * numbers of the apartments it fits; meta.total counts all of them
+   *
+   * @param CurrentEstate $estate
+   * @param Request $request
+   */
+  public function matching(CurrentEstate $estate, Request $request)
+  {
+    $request->validate(['items' => 'present|array', 'items.*' => 'string']);
+    $apartments = Apartment::whereIn('uuid', $request->input('items'))->where('estate_id', $estate->id())->orderBy('number')->get();
+
+    $all = Application::with('mainApplicant', 'coApplicant', 'rooms', 'floors')
+      ->withCount('collections')
+      ->where('estate_id', $estate->id())
+      ->orderByDesc('submitted_at')
+      ->orderByDesc('id')
+      ->get();
+    $applications = $all
+      ->each(fn (Application $application) => $application->fitting = $apartments->filter(fn ($apartment) => $application->fits($apartment))->pluck('number')->values())
+      ->filter(fn (Application $application) => $application->fitting->isNotEmpty())
+      ->values();
+
+    // total: whether the estate has sign-ups at all (the form hides the picker if not)
+    return ApplicationListResource::collection($applications)->additional(['meta' => ['total' => $all->count()]]);
+  }
+
+  /**
    * A sign-up with all its data, only of the current estate
    *
    * @param CurrentEstate $estate
@@ -56,7 +87,7 @@ class ApplicationController extends Controller
   public function find(CurrentEstate $estate, Application $application)
   {
     abort_if($application->estate_id !== $estate->id(), 404);
-    $application->load('applicants', 'children', 'rooms', 'floors', 'estate');
+    $application->load('applicants', 'children', 'rooms', 'floors', 'estate', 'collections.items.apartment');
 
     return new ApplicationResource($application);
   }

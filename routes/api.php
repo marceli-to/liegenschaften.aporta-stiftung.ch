@@ -82,6 +82,7 @@ Route::middleware('auth:sanctum')->group(function() {
   Route::get('tenants/{searchTerm?}', [TenantController::class, 'get']);
 
   // Sign-ups (Anmeldungen) from the estate's website, read-only
+  Route::post('applications/matching', [ApplicationController::class, 'matching']);
   Route::get('applications/{searchTerm?}', [ApplicationController::class, 'get']);
   Route::get('application/{application:uuid}', [ApplicationController::class, 'find']);
 

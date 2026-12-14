@@ -135,6 +135,10 @@
             </a>
           </div>
         </nav>
+        <application-picker
+          :items="data.items.map(item => item.apartment.uuid)"
+          :picked="pickedApplications"
+          @pick="pickCandidate" />
         <list class="mt-8x">
           <list-header class="is-narrow">
             <list-item :class="'span-2 start-3 list-item-header line-after'">Anrede</list-item>
@@ -209,6 +213,7 @@ import { useSort } from '@/composables/useSort';
 import { useCollection } from '@/composables/useCollection';
 import { useCandidates } from '@/composables/useCandidates';
 import DialogWrapper from "@/components/ui/misc/Dialog.vue";
+import ApplicationPicker from "@/components/ui/application/Picker.vue";
 import IconSort from "@/components/ui/icons/Sort.vue";
 import IconState from "@/components/ui/icons/State.vue";
 import IconPlus from "@/components/ui/icons/Plus.vue";
@@ -247,7 +252,7 @@ const messages = {
 // The headers sort nothing here: the list shows the offer's items as they are
 const { sort } = useSort(data);
 const { resetCollection } = useCollection();
-const { candidates, isValid, addCandidate, removeCandidate, resetCandidates, validate, candidateList } = useCandidates({ valid: true });
+const { candidates, isValid, addCandidate, removeCandidate, resetCandidates, validate, candidateList, pickCandidate, pickedApplications } = useCandidates({ valid: true });
 
 onMounted(() => {
   store.ui.hasCollection = true;
@@ -266,6 +271,7 @@ function fetch() {
       name: data.value.name,
       firstname: data.value.firstname,
       email: data.value.email,
+      application: data.value.application?.uuid ?? null,
     }];
     isFetched.value = true;
     NProgress.done();
