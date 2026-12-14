@@ -61,5 +61,18 @@ return [
   */
 
   'deadline_offer' => '+5 days',
+
+  /*
+  |--------------------------------------------------------------------------
+  | Intake API key
+  |--------------------------------------------------------------------------
+  |
+  | SHA-256 hash of the bearer key the estate websites send with their
+  | sign-ups (POST /api/v1/applications, admin domain). Only the admin .env
+  | needs it. `php artisan intake:key` makes a new key and its hash.
+  |
+  */
+
+  'intake_api_key_hash' => env('INTAKE_API_KEY_HASH'),
 ]
 ?>

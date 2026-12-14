@@ -23,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
+            'auth.intake' => \App\Http\Middleware\EnsureIntakeApiKey::class,
+            'max.body' => \App\Http\Middleware\EnforceMaxBodySize::class,
         ]);
 
         $middleware->redirectUsersTo('/');

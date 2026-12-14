@@ -9,6 +9,8 @@ use App\Http\Controllers\Api\CollectionItemController;
 use App\Http\Controllers\Api\UserCollectionController;
 use App\Http\Controllers\Api\TenantController;
 use App\Http\Controllers\Api\EstateController;
+use App\Http\Controllers\Api\V1\ApplicationController as IntakeApplicationController;
+use App\Http\Controllers\Api\V1\LookupController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,6 +22,14 @@ use App\Http\Controllers\Api\EstateController;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
+
+// Sign-ups from the estate websites (kornhaus-roetelstrasse.ch), admin domain only:
+// the form's choices (browser, CORS) and the sign-up itself (server to server)
+Route::domain(config('client.admin_domain'))->prefix('v1')->group(function() {
+  Route::get('lookups', [LookupController::class, 'show'])->middleware('throttle:60,1');
+  Route::post('applications', [IntakeApplicationController::class, 'store'])
+    ->middleware(['auth.intake', 'throttle:120,1', 'max.body']);
+});
 
 Route::get('/user-collection/{collection:uuid}/item/{collectionItem:uuid}', [UserCollectionController::class, 'show']);
 Route::get('/user-collection/{collection:uuid}', [UserCollectionController::class, 'list']);
