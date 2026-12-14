@@ -45,6 +45,7 @@ class LookupController extends Controller
         ->map(fn ($label, $slug) => ['slug' => $slug, 'label' => $label])
         ->values()
         ->map(fn ($item, $i) => $item + ['sort_order' => $i + 1, 'active' => true]),
+      'max_gross_rent' => $estate->setting('max_gross_rent') ?? ['min' => 500, 'max' => 5000],
     ])->header('Cache-Control', 'public, max-age=300');
   }
 

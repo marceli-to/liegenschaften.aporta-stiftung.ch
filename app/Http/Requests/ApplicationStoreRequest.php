@@ -66,6 +66,7 @@ class ApplicationStoreRequest extends FormRequest
     $roomIds = $estate ? $estate->rooms()->pluck('rooms.id')->all() : [];
     $floorIds = $estate ? $estate->floors()->pluck('floors.id')->all() : [];
     $exteriors = $estate ? array_keys($estate->setting('exteriors') ?? []) : [];
+    $rent = $estate?->setting('max_gross_rent') ?? ['min' => 500, 'max' => 5000];
 
     return array_merge(
       [
@@ -86,7 +87,7 @@ class ApplicationStoreRequest extends FormRequest
 
         'housing_wish' => ['required', 'array'],
         'housing_wish.earliest_move_in' => ['required', 'date'],
-        'housing_wish.max_gross_rent' => ['required', 'numeric', 'min:500', 'max:20000'],
+        'housing_wish.max_gross_rent' => ['required', 'numeric', 'min:' . $rent['min'], 'max:' . $rent['max']],
         'housing_wish.rooms' => ['required', 'array', 'min:1'],
         'housing_wish.rooms.*' => ['integer', 'distinct', Rule::in($roomIds)],
         'housing_wish.floors' => ['required', 'array', 'min:1'],

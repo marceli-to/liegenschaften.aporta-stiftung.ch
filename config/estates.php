@@ -87,6 +87,10 @@ return [
 
         // Offer page: example photos (columns of 12); none yet
         'photos' => [],
+
+        // Sign-up form: limits of «Maximale Bruttomiete» (CHF), a guard
+        // against typos; the form gets them from api/v1/lookups
+        'max_gross_rent' => ['min' => 500, 'max' => 5000],
       ],
     ],
   ],

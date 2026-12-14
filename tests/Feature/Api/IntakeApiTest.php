@@ -274,6 +274,17 @@ class IntakeApiTest extends TestCase
             ]);
     }
 
+    public function testTheMaxRentIsWithinTheEstatesLimits()
+    {
+        foreach (['499', '5001'] as $rent) {
+            $this->submit($this->payload(['housing_wish' => ['max_gross_rent' => $rent]]))
+                ->assertUnprocessable()->assertJsonValidationErrors(['housing_wish.max_gross_rent']);
+        }
+        foreach (['500', '5000'] as $rent) {
+            $this->submit($this->payload(['housing_wish' => ['max_gross_rent' => $rent]]))->assertCreated();
+        }
+    }
+
     public function testTheSubmissionIdMustBeAUlidOrUuid()
     {
         $this->submit($this->payload(['submission_id' => 'not-a-ulid-but-long-enough']))
@@ -291,6 +302,7 @@ class IntakeApiTest extends TestCase
         $response->assertJsonPath('floors.0.label', 'Untergeschoss');
         $response->assertJsonPath('floors.1.label', 'Erdgeschoss');
         $response->assertJsonPath('exteriors.*.slug', ['balcony', 'loggia', 'patio']);
+        $response->assertJsonPath('max_gross_rent', ['min' => 500, 'max' => 5000]);
         $response->assertJsonPath('salutations.0', ['slug' => 'frau', 'label' => 'Frau', 'sort_order' => 1, 'active' => true]);
         foreach (['marital_statuses', 'employment_statuses', 'residence_permits', 'relationships', 'tenant_roles', 'income_brackets', 'nationalities'] as $set) {
             $this->assertNotEmpty($response->json($set), $set);
