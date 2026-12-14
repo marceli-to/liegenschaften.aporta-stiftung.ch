@@ -15,12 +15,12 @@
       </nav>
     </div>
     <apartment-wrapper class="application">
+      <h2>{{ application.name }}&nbsp;&nbsp;<em>Anmeldung vom {{ application.submitted_on }}</em></h2>
       <apartment-grid>
         <div class="span-6 line-after">
-          <h2>{{ application.name }}&nbsp;&nbsp;<em>Anmeldung vom {{ application.submitted_on }}</em></h2>
           <div class="application-people">
             <div v-for="applicant in application.applicants" :key="applicant.title">
-              <h3>{{ applicant.title }}</h3>
+              <h2>{{ applicant.title }}</h2>
               <rows :rows="applicant.person" />
               <h3 class="mt-8x">Beruf</h3>
               <rows :rows="applicant.work" />

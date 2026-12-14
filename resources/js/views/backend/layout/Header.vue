@@ -173,6 +173,9 @@ const cls = computed(() => {
   if (props.view == 'users') {
     cls = cls + ' is-users';
   }
+  if (props.view == 'application') {
+    cls = cls + ' is-application';
+  }
   if (props.view == 'show' || props.view == 'show-single') {
     cls = cls + ' is-detail';
   }
