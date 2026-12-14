@@ -27,7 +27,7 @@
     "isDynamicEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-D5MYWITx.js",
+    "file": "assets/app-hSpJtavb.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -51,7 +51,7 @@
     "isEntry": true
   },
   "resources/sass/app.scss": {
-    "file": "assets/app-C1KEKqEP.css",
+    "file": "assets/app-BhyWkZMt.css",
     "name": "app",
     "names": [
       "app.css"

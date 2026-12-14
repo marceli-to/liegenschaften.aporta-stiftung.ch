@@ -116,27 +116,6 @@
       {{messages.emptyData}}
     </list-empty>
     <form @submit.prevent class="collection__form" v-if="sortedData.length">
-      <nav :class="[!isValid ? 'is-disabled' : '', 'page-menu page-menu__collection']">
-        <ul>
-          <li class="start-4">
-            <a href="" @click.prevent="resetCandidates()">
-              <icon-reset />
-              <span>Zurücksetzen</span>
-            </a>
-          </li>
-          <li>
-            <a href="" @click.prevent="showStoreConfirm()">
-              <icon-arrow-right :size="'md'" />
-              <span>Senden</span>
-            </a>
-          </li>
-        </ul>
-        <div class="flex justify-center mt-6x">
-          <a href="" @click.prevent="addCandidate()">
-            <icon-plus class="icon" />
-          </a>
-        </div>
-      </nav>
       <application-picker
         :items="store.collection.items"
         :picked="pickedApplications"
@@ -179,6 +158,22 @@
           </list-item>
         </list-row>
       </list>
+      <nav :class="[!isValid ? 'is-disabled' : '', 'page-menu page-menu__collection mt-10x']">
+        <ul>
+          <li class="start-3">
+            <a href="" @click.prevent="resetCandidates()">
+              <icon-reset />
+              <span>Zurücksetzen</span>
+            </a>
+          </li>
+          <li>
+            <a href="" @click.prevent="showStoreConfirm()">
+              <icon-arrow-right :size="'md'" />
+              <span>Senden</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
     </form>
   </site-main>
   <dialog-wrapper ref="dialogStoreConfirm">
@@ -221,7 +216,6 @@ import DialogWrapper from "@/components/ui/misc/Dialog.vue";
 import ApplicationPicker from "@/components/ui/application/Picker.vue";
 import IconSort from "@/components/ui/icons/Sort.vue";
 import IconState from "@/components/ui/icons/State.vue";
-import IconPlus from "@/components/ui/icons/Plus.vue";
 import IconTrash from "@/components/ui/icons/Trash.vue";
 import IconReset from "@/components/ui/icons/Reset.vue";
 import IconCheckbox from "@/components/ui/icons/Checkbox.vue";
@@ -254,7 +248,7 @@ const messages = {
 
 const { sort, sortedData } = useSort(data);
 const { resetCollection, removeFromCollection, isInCollection } = useCollection();
-const { candidates, isValid, addCandidate, removeCandidate, resetCandidates, validate, candidateList, pickCandidate, pickedApplications } = useCandidates();
+const { candidates, isValid, removeCandidate, resetCandidates, validate, candidateList, pickCandidate, pickedApplications } = useCandidates();
 
 onMounted(() => {
   store.ui.hasCollection = true;

@@ -77,7 +77,8 @@ nav.page-menu {
     }
   }
 
-  &.page-menu__users {
+  &.page-menu__users,
+  &.page-menu__collection {
     li {
       @extend %span-4;
     }
